@@ -1,32 +1,13 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FaArrowLeft } from 'react-icons/fa';
 import Projects from '../components/Projects';
-import LightGlowCursor from '../components/ui/light-glow-cursor';
+import { projects } from '../data/projects';
 
 const ProjectsPage = () => {
-  // Scroll to top when component mounts
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const pageVariants = {
-    initial: { opacity: 0 },
-    in: { opacity: 1 },
-    out: { opacity: 0 }
-  };
-
   return (
-    <motion.div 
-      className="dark min-h-screen bg-gray-900"
-      initial="initial"
-      animate="in"
-      exit="out"
-      variants={pageVariants}
-    >
-      <LightGlowCursor />
-      
+    <div className="dark min-h-screen bg-gray-900">
       {/* Header with back button */}
       <motion.header 
         className="fixed top-0 left-0 w-full bg-gray-900/80 shadow-lg backdrop-blur-lg py-4 px-6 md:px-16 lg:px-24 xl:px-32 z-50"
@@ -58,7 +39,7 @@ const ProjectsPage = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <Projects />
+          <Projects projects={projects} />
         </motion.div>
       </main>
 
@@ -71,7 +52,7 @@ const ProjectsPage = () => {
       >
         <p>© 2026 Teppo Lappalainen</p>
       </motion.footer>
-    </motion.div>
+    </div>
   );
 };
 

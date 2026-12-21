@@ -1,33 +1,34 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FaLinkedin, FaGithub, FaMapPin, FaEnvelope } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaMapPin, FaEnvelope, FaArrowRight } from 'react-icons/fa';
 import About from '../components/About';
 import Experience from '../components/Experience';
-import LightGlowCursor from '../components/ui/light-glow-cursor';
-import profilePic from '../assets/profile-pic.png';
+import Education from '../components/Education';
+import Projects from '../components/Projects';
+import Interests from '../components/Interests';
+import { featuredProjects } from '../data/projects';
+import profilePic from '../assets/profile-pic.webp';
 
 const HomePage = () => {
   const [activeSection, setActiveSection] = useState('about');
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
 
   // Track the active section on scroll
   useEffect(() => {
     const handleScroll = () => {
-      const sections = document.querySelectorAll('section');
-      let currentSection = '';
+      const sections = [...document.querySelectorAll('section[id]')];
+      const atBottom =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      // The last section may be too short to ever reach the top of the screen
+      const current = atBottom
+        ? sections[sections.length - 1]
+        : sections.filter((section) => section.getBoundingClientRect().top <= 120).pop();
 
-      sections.forEach((section) => {
-        const sectionTop = section.offsetTop - 60;
-        const sectionBottom = sectionTop + section.offsetHeight;
-
-        if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
-          currentSection = section.getAttribute('id');
-        }
-      });
-
-      setActiveSection(currentSection);
+      setActiveSection(current ? current.id : 'about');
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -46,25 +47,29 @@ const HomePage = () => {
     return () => window.removeEventListener("scroll", handleNavScroll);
   }, []);
 
+  // Close the mobile menu with Escape
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen]);
+
   const navLinks = [
     { name: 'About', path: '#about' },
     { name: 'Experience', path: '#experience' },
-    { name: 'Projects', path: '/projects', isRoute: true },
+    { name: 'Projects', path: '#projects' },
+    { name: 'Education', path: '#education' },
   ];
 
-  const isNavActive = (name) => {
-    if (name === 'About') return activeSection === 'about';
-    if (name === 'Experience') return activeSection === 'experience';
-    return false;
-  };
+  const isNavActive = (name) => activeSection === name.toLowerCase();
 
   // Animation variants
-  const pageVariants = {
-    initial: { opacity: 0 },
-    in: { opacity: 1 },
-    out: { opacity: 0 }
-  };
-
   const headerVariants = {
     hidden: { opacity: 0, y: 50 },
     visible: {
@@ -103,16 +108,7 @@ const HomePage = () => {
   };
 
   return (
-    <motion.div 
-      className="dark"
-      initial="initial"
-      animate="in"
-      exit="out"
-      variants={pageVariants}
-    >
-      {/* Custom glowing cursor */}
-      <LightGlowCursor />
-
+    <div className="dark">
       {/* Fixed Top Navbar */}
       <nav className={`fixed top-0 left-0 w-full flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 transition-all duration-500 z-50 ${
         isScrolled 
@@ -127,29 +123,18 @@ const HomePage = () => {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-4 lg:gap-6">
           {navLinks.map((link, i) => (
-            link.isRoute ? (
-              <Link 
-                key={i} 
-                to={link.path}
-                className="group flex flex-col gap-0.5 text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-colors"
-              >
-                {link.name}
-                <div className="bg-cyan-400 h-0.5 w-0 group-hover:w-full transition-all duration-300" />
-              </Link>
-            ) : (
-              <a 
-                key={i} 
-                href={link.path}
-                className={`group flex flex-col gap-0.5 text-xs font-bold uppercase tracking-widest transition-colors ${
-                  isNavActive(link.name) ? 'text-white' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {link.name}
-                <div className={`bg-cyan-400 h-0.5 transition-all duration-300 ${
-                  isNavActive(link.name) ? 'w-full' : 'w-0 group-hover:w-full'
-                }`} />
-              </a>
-            )
+                        <a 
+              key={i} 
+              href={link.path}
+              className={`group flex flex-col gap-0.5 text-xs font-bold uppercase tracking-widest transition-colors ${
+                isNavActive(link.name) ? 'text-white' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              {link.name}
+              <div className={`bg-cyan-400 h-0.5 transition-all duration-300 ${
+                isNavActive(link.name) ? 'w-full' : 'w-0 group-hover:w-full'
+              }`} />
+            </a>
           ))}
           <a 
             href="/teppo-lappalainen-cv-en.pdf"
@@ -187,8 +172,11 @@ const HomePage = () => {
         {/* Mobile Menu Button */}
         <button 
           className="md:hidden text-slate-200"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle menu"
+          onClick={() => setIsMenuOpen(true)}
+          ref={menuButtonRef}
+          aria-label="Open menu"
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
         >
           <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
             <line x1="4" y1="6" x2="20" y2="6" />
@@ -198,11 +186,12 @@ const HomePage = () => {
         </button>
 
         {/* Mobile Menu Overlay */}
-        <div className={`fixed top-0 left-0 w-full h-screen bg-gray-900 flex flex-col md:hidden items-center justify-center gap-8 transition-all duration-500 ${
-          isMenuOpen ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0"
+        <div id="mobile-menu" className={`fixed top-0 left-0 w-full h-screen bg-gray-900 flex flex-col md:hidden items-center justify-center gap-8 transition-all duration-500 ${
+          isMenuOpen ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0 invisible"
         }`}>
           <button 
             className="absolute top-4 right-4 text-slate-200" 
+            aria-label="Close menu"
             onClick={() => setIsMenuOpen(false)}
           >
             <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -212,25 +201,14 @@ const HomePage = () => {
           </button>
 
           {navLinks.map((link, i) => (
-            link.isRoute ? (
-              <Link 
-                key={i} 
-                to={link.path}
-                onClick={() => setIsMenuOpen(false)}
-                className="text-lg font-medium text-slate-200 hover:text-white transition-colors"
-              >
-                {link.name}
-              </Link>
-            ) : (
-              <a 
-                key={i} 
-                href={link.path} 
-                onClick={() => setIsMenuOpen(false)}
-                className="text-lg font-medium text-slate-200 hover:text-white transition-colors"
-              >
-                {link.name}
-              </a>
-            )
+                        <a 
+              key={i} 
+              href={link.path} 
+              onClick={() => setIsMenuOpen(false)}
+              className="text-lg font-medium text-slate-200 hover:text-white transition-colors"
+            >
+              {link.name}
+            </a>
           ))}
 
           <a 
@@ -286,7 +264,7 @@ const HomePage = () => {
                 <motion.img
                   src={profilePic}
                   alt="Teppo Lappalainen"
-                  className="w-50 h-60 sm:w-60 sm:h-72 md:w-70 md:h-72 lg:w-60 lg:h-65 rounded-full mb-4"
+                  className="w-50 h-60 sm:w-60 sm:h-72 md:w-70 md:h-72 lg:w-60 lg:h-65 object-cover rounded-full mb-4"
                   whileHover={{ 
                     scale: 1.05,
                     boxShadow: "0 35px 60px -15px rgba(0, 0, 0, 0.9)",
@@ -305,7 +283,7 @@ const HomePage = () => {
                 className="mt-3 text-base font-medium tracking-tight text-slate-200 sm:text-lg"
                 variants={itemVariants}
               >
-                Junior Software Developer
+                Fullstack | Web Developer
               </motion.h2>
               <motion.p 
                 className="mt-4 max-w-xs leading-normal text-slate-300 font-normal lg:max-w-none"
@@ -345,52 +323,9 @@ const HomePage = () => {
                 </div>
               </motion.div>
 
-              {/* Interests & Hobbies section */}
-              <motion.div
-                className="mt-8 w-full max-w-xs lg:max-w-none text-center min-[1263px]:text-left"
-                variants={itemVariants}
-              >
-                <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
-                  Interests & Hobbies
-                </p>
-                
-                {/* Tech Interests */}
-                <div className="mt-4">
-                  <p className="text-sm font-medium text-slate-300 mb-2">Tech Interests</p>
-                  <div className="flex flex-wrap gap-2 justify-center min-[1263px]:justify-start">
-                    <span className="px-3 py-1 text-xs bg-cyan-400/10 text-cyan-300 rounded-full border border-cyan-400/20 hover:bg-cyan-400/20 transition-colors">
-                      AI & LLMs
-                    </span>
-                    <span className="px-3 py-1 text-xs bg-cyan-400/10 text-cyan-300 rounded-full border border-cyan-400/20 hover:bg-cyan-400/20 transition-colors">
-                      Cloud Architecture
-                    </span>
-                    <span className="px-3 py-1 text-xs bg-cyan-400/10 text-cyan-300 rounded-full border border-cyan-400/20 hover:bg-cyan-400/20 transition-colors">
-                      Web Development
-                    </span>
-                    <span className="px-3 py-1 text-xs bg-cyan-400/10 text-cyan-300 rounded-full border border-cyan-400/20 hover:bg-cyan-400/20 transition-colors">
-                      DevOps
-                    </span>
-                  </div>
-                </div>
-
-                {/* Personal Hobbies */}
-                <div className="mt-4">
-                  <p className="text-sm font-medium text-slate-300 mb-2">Personal Hobbies</p>
-                  <div className="flex flex-wrap gap-2 justify-center min-[1263px]:justify-start">
-                    <span className="px-3 py-1 text-xs bg-emerald-400/10 text-emerald-300 rounded-full border border-emerald-400/20 hover:bg-emerald-400/20 transition-colors">
-                      Gaming
-                    </span>
-                    <span className="px-3 py-1 text-xs bg-emerald-400/10 text-emerald-300 rounded-full border border-emerald-400/20 hover:bg-emerald-400/20 transition-colors">
-                      Coding Projects
-                    </span>
-                    <span className="px-3 py-1 text-xs bg-emerald-400/10 text-emerald-300 rounded-full border border-emerald-400/20 hover:bg-emerald-400/20 transition-colors">
-                      Gym
-                    </span>
-                    <span className="px-3 py-1 text-xs bg-emerald-400/10 text-emerald-300 rounded-full border border-emerald-400/20 hover:bg-emerald-400/20 transition-colors">
-                      Chilling
-                    </span>
-                  </div>
-                </div>
+              {/* On small screens this is shown at the end of the page instead */}
+              <motion.div className="hidden min-[1263px]:block mt-8" variants={itemVariants}>
+                <Interests />
               </motion.div>
             </div>
 
@@ -406,7 +341,7 @@ const HomePage = () => {
             <section id="about" className="pt-16 md:pt-0">
               <About />
             </section>
-            <section id="experience" className="mb-24">
+            <section id="experience" className="mb-24 scroll-mt-12">
               <motion.div 
                 className="flex justify-center p-6"
                 initial={{ opacity: 0, y: 20 }}
@@ -420,6 +355,46 @@ const HomePage = () => {
               </motion.div>
               <Experience />
             </section>
+            <section id="projects" className="mb-24 scroll-mt-12">
+              <motion.div 
+                className="flex justify-center p-6"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.6 }}
+              >
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-200">
+                  Projects
+                </h2>
+              </motion.div>
+              <Projects projects={featuredProjects} />
+              <div className="text-center">
+                <Link
+                  to="/projects"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300 hover:text-white transition-colors group"
+                >
+                  View all projects
+                  <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </section>
+            <section id="education" className="mb-24 scroll-mt-12">
+              <motion.div 
+                className="flex justify-center p-6"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.6 }}
+              >
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-200">
+                  Education
+                </h2>
+              </motion.div>
+              <Education />
+            </section>
+            <div className="min-[1263px]:hidden px-4 mb-16">
+              <Interests />
+            </div>
             <motion.footer 
               className="text-center my-8"
               initial={{ opacity: 0, y: 20 }}
@@ -432,7 +407,7 @@ const HomePage = () => {
           </motion.main>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

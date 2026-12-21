@@ -3,32 +3,33 @@ import { motion } from 'framer-motion';
 
 const experienceGroups = [
   {
-    company: 'MyHomesID',
+    company: 'MyHID',
     roles: [
       {
         title: 'Software Developer',
-        period: '06/2026 - Present',
+        period: '06/2026 - 12/2026',
         description: [
-          'Full-stack development using modern web technologies and cloud infrastructure',
-          'Contributing to the evolution of digital knowledge base and company management systems',
+          'Built the AIno AI assistant: Angular chat panel, streaming chat API (API Gateway, Bedrock), knowledge base search (RAG), DynamoDB tools and tools for external APIs',
+          "Built the assistant's security and privacy: protection against prompt injection, guardrails, rate limiting, masking of Finnish personal ID numbers and card numbers, and server-side enforcement of per-property scoping",
+          'Built conversation history, usage metrics and monitoring. Developed subscriptions and payments, the document library, property transfers and backups, and account closure',
+          'Designed and wrote Vitest and Playwright tests',
         ],
       },
       {
-        title: 'Fullstack Engineer Commission Worker',
-        period: '02/2026 - 05/2026',
+        title: 'Software Developer - Contract',
+        period: '02/2026 - 06/2026',
         description: [
-          'Projects focus on company management features within a digital knowledge base, including development of a control panel and company portal tools',
-          'Technologies used primarily are Angular, TypeScript and AWS cloud services',
+          'Delivered organization management features to production in the SaaS product',
+          'Developed an admin panel and a company portal with Angular, TypeScript and AWS cloud services',
         ],
       },
       {
-        title: 'FullStack Engineer Intern',
+        title: 'Software Developer - Intern',
         period: '03/2025 - 08/2025',
         description: [
-          'Collaborated on full-stack development using Angular, TypeScript, AWS services, and Git version control',
-          'Built secure two-factor email authentication system utilizing AWS Lambda, SES, CDK, and cloud infrastructure',
-          'Integrated new Stripe APIs for seamless payment processing and transaction management',
-          'Developed and implemented multi-language support for authentication pages using Angular framework i18n and XLIFF system',
+          'Developed a SaaS product across the full stack using Angular, TypeScript, AWS services and Git',
+          'Designed and built a two-step email verification system using AWS Lambda, SES, CDK and serverless architecture',
+          'Integrated new Stripe APIs to modernize payment processing and transaction management',
         ],
       },
     ],
@@ -39,10 +40,7 @@ const experienceGroups = [
       {
         title: 'Warehouse Worker',
         period: '05/2024 - 08/2024',
-        description: [
-          'Collection of products',
-          'Responsible for sorting finished rolls',
-        ],
+        description: ['Order picking and sorting of picked orders'],
       },
     ],
   },
@@ -50,22 +48,10 @@ const experienceGroups = [
     company: 'Inex Partners Oy',
     roles: [
       {
-        title: 'Automation Equipment User',
+        title: 'Automation Equipment Operator',
         period: '05/2022 - 08/2022',
         description: [
-          'Use of warehouse automation equipment',
-          'Process control in own area of responsibility',
-          'Resolving and correcting malfunctions and faults',
-        ],
-      },
-      {
-        title: 'Logistics Worker',
-        period: '04/2019 - 09/2019 And 02/2021 - 08/2021',
-        description: [
-          'Collection of products',
-          'Sound collection',
-          'Light collection',
-          'Repackaging',
+          'Operating warehouse automation equipment and resolving faults and disruptions',
         ],
       },
     ],

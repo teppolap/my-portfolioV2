@@ -1,64 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FaExternalLinkAlt } from 'react-icons/fa';
-import project6Image from '../assets/project-6-image.png';
-import project2Image from '../assets/project-2-image.png';
-import project5Image from '../assets/project-5-image.png';
-import project7Image from '../assets/project-7-image.png';
-import project8Image from '../assets/project-8-image.png';
 
-
-const projects = [
-  {
-    title: 'Legal Matter Tracker',
-    description:
-      'Fullstack app for lawyers to log matters, record time entries, and fetch an AI-generated work summary per matter. NestJS API with TypeORM migrations and idempotent seeding, JWT auth (Passport), React 19 + Redux Toolkit SPA behind Nginx, PostgreSQL, and Docker Compose. Summaries use the Google Gemini REST API with a plain-text fallback when no API key is set.',
-    link: 'https://github.com/teppolap/legal-matter-tracker',
-    image: project8Image,
-    technologies: [
-      'NestJS',
-      'TypeScript',
-      'React',
-      'Redux Toolkit',
-      'PostgreSQL',
-      'Docker',
-      'Nginx',
-      'TypeORM',
-      'JWT',
-      'Gemini API',
-    ],
-  },
-  {
-    title: 'Real-Time Chat Application',
-    description: 'A modern, full-stack real-time chat application featuring instant messaging, image sharing, and real-time notifications. Built with React frontend and Node.js backend, using Socket.io for WebSocket communication, MongoDB for persistent message and user storage, and Cloudinary for image management.',
-    link: 'https://github.com/teppolap/chatapp',
-    image: project6Image,
-    technologies: ['React', 'Node.js', 'MongoDB', 'Socket.io', 'Express', 'JWT', 'Cloudinary', 'Vite', 'Zustand', 'TailwindCSS'],
-  },
-  {
-    title: 'E-Commerce Site | Topshelf Market',
-    description: 'Built a E-Commerce Site with features secure authentication with NextAuth.js, dynamic product management using Next.js and Sanity CMS, a Redux-powered shopping cart, custom APIs for checkout, responsive design with Tailwind CSS and webhook support with Stripe for handling external events like payment confirmations.',
-    link: 'https://top-shelf-market.vercel.app/',
-    image: project7Image,
-    technologies: ['NextJS', 'Typescript', 'Redux', 'TailwindCSS', 'Sanity CMS', 'Stripe', 'NextAuth.js'],
-  },
-  {
-    title: 'NextJS Auth App',
-    description: 'The front-end of the application is built with Next.js and TailwindCSS and uses Clerk for user authentication. Backend is powered by MongoDB and Mongoose for elegant MongoDB object modeling in Node.js.',
-    link: 'https://github.com/teppolap/next-auth-app',
-    image: project2Image,
-    technologies: ['NextJS', 'JavaScript', 'Node.js', 'Mongoose', 'Express', 'MongoDB', 'Clerk', 'TailwindCSS'],
-  },
-  {
-    title: 'My Web Portfolio',
-    description: 'Source code for my newest portfolio',
-    link: 'https://github.com/teppolap/my-portfolioV2',
-    image: project5Image, 
-    technologies: ['React', 'JavaScript', 'TailwindCSS'],
-  },
-];
-
-const Projects = () => {
+const Projects = ({ projects }) => {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -141,6 +85,7 @@ const Projects = () => {
               <motion.div className="relative mb-6">
                 <img
                   src={project.image}
+                  loading="lazy"
                   alt={`Screenshot of ${project.title}`}
                   className="w-full h-64 md:h-80 object-cover rounded-lg"
                 />
