@@ -283,7 +283,7 @@ const HomePage = () => {
                 className="mt-3 text-base font-medium tracking-tight text-slate-200 sm:text-lg"
                 variants={itemVariants}
               >
-                Fullstack | Web Developer
+                Fullstack Software Engineer
               </motion.h2>
               <motion.p 
                 className="mt-4 max-w-xs leading-normal text-slate-300 font-normal lg:max-w-none"

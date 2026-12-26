@@ -15,7 +15,7 @@ test('home page shows the title, latest job and education', () => {
   renderAt('/');
 
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Teppo Lappalainen');
-  expect(screen.getByText('Fullstack | Web Developer')).toBeInTheDocument();
+  expect(screen.getByText('Fullstack Software Engineer')).toBeInTheDocument();
   expect(screen.getByText('MyHID')).toBeInTheDocument();
   expect(screen.getByText('JAMK University of Applied Sciences')).toBeInTheDocument();
 });
